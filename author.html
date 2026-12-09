@@ -55,6 +55,13 @@ form .field{margin-bottom:14px}label{display:block;font-weight:700;margin-bottom
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.hero{padding-top:52px}.brand small{display:none}.controls select{max-width:118px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{header,footer,.toolbar,.chips,.hero-cta,#toTop,.factions,.no-print{display:none!important}body{background:#fff;color:#000}.fcard,.card{break-inside:avoid;border-color:#ccc;background:#fff}.fgrid{grid-template-columns:repeat(2,1fr)}.formula{background:#f4f4f4}}
+.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.ncard{border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.ncard img{width:100%;height:220px;object-fit:cover;display:block}
+.ncard .nbody{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.ncard h3{margin:0;font-size:20px}.ndate{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.papers-toolbar{grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr}
+@media(max-width:960px){.ngrid{grid-template-columns:1fr}.papers-toolbar{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -71,6 +78,32 @@ form .field{margin-bottom:14px}label{display:block;font-weight:700;margin-bottom
 </section>
 <section id="panel" class="hidden">
 <div class="hero-cta"><button class="btn" id="signOut" type="button">Sign out</button></div>
+<h2>Post a notification</h2>
+<form id="notifForm">
+<div class="field"><label for="nTitle">Title</label><input id="nTitle" required maxlength="200"></div>
+<div class="field"><label for="nBody">Message</label><textarea id="nBody" rows="4" maxlength="4000"></textarea></div>
+<div class="field"><label for="nLink">Link (optional, https only)</label><input id="nLink" type="url" placeholder="https://…"></div>
+<div class="field"><label for="nImageFile">Image (optional, max 5 MB)</label><input id="nImageFile" type="file" accept="image/*"></div>
+<div class="field"><label for="nImageUrl">…or image URL (optional, https only)</label><input id="nImageUrl" type="url" placeholder="https://…"></div>
+<div class="field"><label><input id="nPublished" type="checkbox" checked> Published</label></div>
+<button class="btn primary" type="submit">Post notification</button>
+</form>
+<h2>Your notifications</h2>
+<div class="fgrid" id="notifList"></div>
+<h2>Upload PYQ / paper file</h2>
+<form id="paperForm">
+<div class="field"><label for="pTitle">Title</label><input id="pTitle" required maxlength="200"></div>
+<div class="field"><label for="pType">Type</label><select id="pType"><option>PYQ</option><option>Solved Paper</option><option>Question Paper</option><option>Answer Key</option><option>Solutions</option><option>Mock Test</option><option>Sample Paper</option><option>Notes</option><option>Formula Sheet</option><option>Other</option></select></div>
+<div class="field"><label for="pExam">Exam</label><select id="pExam"><option>JEE Main</option><option>JEE Advanced</option><option>Both</option></select></div>
+<div class="field"><label for="pSubject">Subject</label><select id="pSubject"><option>Physics</option><option>Chemistry</option><option>Maths</option><option>All Subjects</option></select></div>
+<div class="field"><label for="pYear">Year (2024 or 2024-25)</label><input id="pYear" required placeholder="2024 or 2024-25" pattern="(19|20)[0-9]{2}(-[0-9]{2})?" title="Enter 2024 or 2024-25"></div>
+<div class="field"><label for="pSession">Session</label><select id="pSession"><option>Session 1</option><option>Session 2</option><option>January Session</option><option>April Session</option><option>Paper 1</option><option>Paper 2</option><option>Both Sessions</option><option>Not Applicable</option></select></div>
+<div class="field"><label for="pFile">File (PDF, image, doc or zip, max 25 MB)</label><input id="pFile" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.zip"></div>
+<div class="field"><label><input id="pPublished" type="checkbox" checked> Published</label></div>
+<button class="btn primary" type="submit">Upload file</button>
+</form>
+<h2>Your uploaded files</h2>
+<div class="fgrid" id="paperList"></div>
 <h2>Add a formula</h2>
 <form id="addForm">
 <div class="field"><label for="fSubject">Subject</label><select id="fSubject"><option>Physics</option><option>Chemistry</option><option>Maths</option></select></div>
@@ -88,8 +121,8 @@ form .field{margin-bottom:14px}label{display:block;font-weight:700;margin-bottom
 </article></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.SITE_CONFIG={
-  supabaseUrl:"YOUR_SUPABASE_PROJECT_URL",
-  supabaseAnonKey:"YOUR_SUPABASE_ANON_PUBLIC_KEY",
+  supabaseUrl:"https://nvjfcxzehiteqxkmjogb.supabase.co",
+  supabaseAnonKey:"sb_publishable_Cd9VzwQsyuZnc8DLiSdtRg_JHxx57aF",
   contactEmail:"YOUR-EMAIL@example.com"
 };
 </script>
@@ -103,9 +136,19 @@ function say(m){statusEl.textContent=m}
 if(pending){say('Configuration pending. Add the project connection details to enable sign-in.');$('#loginForm').classList.add('hidden');return}
 if(!window.supabase){say('Sign-in library could not be loaded. Check your connection and reload.');return}
 var client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+var isAdmin=false;
 function show(user){
-  if(user){loginBox.classList.add('hidden');panel.classList.remove('hidden');say('Signed in as '+user.email);loadList()}
-  else{loginBox.classList.remove('hidden');panel.classList.add('hidden');say('Sign in to continue.')}
+  if(!user){isAdmin=false;loginBox.classList.remove('hidden');panel.classList.add('hidden');say('Sign in to continue.');return}
+  loginBox.classList.add('hidden');say('Checking admin access…');
+  client.rpc('is_admin').then(function(r){
+    if(r.error||r.data!==true){
+      isAdmin=false;panel.classList.add('hidden');
+      say('Access denied. This account is not an admin, so nothing can be added, changed or deleted here.');
+      return;
+    }
+    isAdmin=true;panel.classList.remove('hidden');say('Signed in as admin: '+user.email);
+    loadList();loadNotifs();loadPapers();
+  }).catch(function(){panel.classList.add('hidden');say('Access denied. Admin check failed.')});
 }
 client.auth.getSession().then(function(r){show(r.data.session?r.data.session.user:null)});
 client.auth.onAuthStateChange(function(_e,session){show(session?session.user:null)});
@@ -115,8 +158,113 @@ $('#loginForm').addEventListener('submit',function(e){
     .then(function(r){if(r.error)say('Sign-in failed: '+r.error.message);else say('Signed in.')});
 });
 $('#signOut').addEventListener('click',function(){client.auth.signOut()});
+function guard(){if(!isAdmin){say('Access denied. Admin only.');return false}return true}
+function safeName(name){return name.toLowerCase().replace(/[^a-z0-9.]+/g,'-').replace(/^-+|-+$/g,'').slice(-80)||'file'}
+function upload(bucket,file){
+  var path=Date.now()+'-'+safeName(file.name);
+  return client.storage.from(bucket).upload(path,file,{upsert:false}).then(function(r){
+    if(r.error)throw r.error;
+    var pub=client.storage.from(bucket).getPublicUrl(path);
+    return {path:path,url:pub.data.publicUrl};
+  });
+}
+function validHttps(u){try{return new URL(u).protocol==='https:'}catch(e){return false}}
+
+/* Notifications */
+$('#notifForm').addEventListener('submit',function(e){
+  e.preventDefault();if(!guard())return;
+  var link=$('#nLink').value.trim(),imgUrl=$('#nImageUrl').value.trim(),file=$('#nImageFile').files[0];
+  if(link&&!validHttps(link)){say('Notification link must start with https://');return}
+  if(imgUrl&&!validHttps(imgUrl)){say('Image URL must start with https://');return}
+  if(file){
+    if(file.type.indexOf('image/')!==0){say('Notification image must be an image file.');return}
+    if(file.size>5*1024*1024){say('Notification image is too large (max 5 MB).');return}
+  }
+  say('Posting notification…');
+  var ready=file?upload('notification-images',file).then(function(u){return u.url}):Promise.resolve(imgUrl||null);
+  ready.then(function(finalImg){
+    return client.from('notifications').insert({
+      title:$('#nTitle').value.trim(),body:$('#nBody').value.trim(),
+      link_url:link||null,image_url:finalImg||null,is_published:$('#nPublished').checked
+    });
+  }).then(function(r){
+    if(r&&r.error)say('Could not post: '+r.error.message);
+    else{say('Notification posted.');e.target.reset();$('#nPublished').checked=true;loadNotifs()}
+  }).catch(function(err){say('Could not post: '+(err.message||err))});
+});
+function loadNotifs(){
+  client.from('notifications').select('id,title,body,image_url,link_url,is_published,created_at')
+  .order('created_at',{ascending:false}).limit(100).then(function(r){
+    var box=$('#notifList');box.textContent='';
+    if(r.error){say('Could not load notifications: '+r.error.message);return}
+    if(!r.data.length){var p=document.createElement('p');p.className='fnote';p.textContent='No notifications yet.';box.appendChild(p);return}
+    r.data.forEach(function(rec){
+      var el=document.createElement('article');el.className='fcard';
+      var h=document.createElement('h3');h.textContent=rec.title;
+      var meta=document.createElement('p');meta.className='fnote';
+      meta.textContent=new Date(rec.created_at).toLocaleDateString('en-IN')+' · '+(rec.is_published?'Published':'Draft');
+      var b=document.createElement('p');b.className='fnote';b.textContent=rec.body||'';
+      var del=document.createElement('button');del.type='button';del.className='small-btn';del.textContent='Delete';
+      del.addEventListener('click',function(){
+        if(!guard())return;
+        client.from('notifications').delete().eq('id',rec.id).then(function(res){
+          if(res.error)say('Delete failed: '+res.error.message);else{say('Notification deleted.');loadNotifs()}
+        });
+      });
+      el.appendChild(h);el.appendChild(meta);el.appendChild(b);el.appendChild(del);box.appendChild(el);
+    });
+  });
+}
+
+/* PYQ / papers upload */
+var YEAR_RE=/^(19|20)[0-9]{2}(-[0-9]{2})?$/;
+$('#paperForm').addEventListener('submit',function(e){
+  e.preventDefault();if(!guard())return;
+  var year=$('#pYear').value.trim(),file=$('#pFile').files[0];
+  if(!YEAR_RE.test(year)){say('Year galat hai. 2024 ya 2024-25 format me likho.');return}
+  if(!file){say('File select karo.');return}
+  if(!/\.(pdf|jpg|jpeg|png|webp|doc|docx|zip)$/i.test(file.name)){say('Sirf PDF, image, doc ya zip file chalegi.');return}
+  if(file.size>25*1024*1024){say('File too large (max 25 MB).');return}
+  say('Uploading file…');
+  upload('paper-files',file).then(function(u){
+    return client.from('papers').insert({
+      title:$('#pTitle').value.trim(),file_type:$('#pType').value,exam:$('#pExam').value,
+      subject:$('#pSubject').value,year:year,session:$('#pSession').value,
+      file_url:u.url,storage_path:u.path,is_published:$('#pPublished').checked
+    });
+  }).then(function(r){
+    if(r&&r.error)say('Could not save file: '+r.error.message);
+    else{say('File uploaded.');e.target.reset();$('#pPublished').checked=true;loadPapers()}
+  }).catch(function(err){say('Upload failed: '+(err.message||err))});
+});
+function loadPapers(){
+  client.from('papers').select('id,title,file_type,exam,subject,year,session,file_url,storage_path,is_published,created_at')
+  .order('created_at',{ascending:false}).limit(200).then(function(r){
+    var box=$('#paperList');box.textContent='';
+    if(r.error){say('Could not load files: '+r.error.message);return}
+    if(!r.data.length){var p=document.createElement('p');p.className='fnote';p.textContent='No files uploaded yet.';box.appendChild(p);return}
+    r.data.forEach(function(rec){
+      var el=document.createElement('article');el.className='fcard';
+      var h=document.createElement('h3');h.textContent=rec.title;
+      var meta=document.createElement('p');meta.className='fnote';
+      meta.textContent=rec.file_type+' · '+rec.exam+' · '+rec.subject+' · '+rec.year+' · '+rec.session+' · '+(rec.is_published?'Published':'Draft');
+      var del=document.createElement('button');del.type='button';del.className='small-btn';del.textContent='Delete';
+      del.addEventListener('click',function(){
+        if(!guard())return;
+        client.from('papers').delete().eq('id',rec.id).then(function(res){
+          if(res.error){say('Delete failed: '+res.error.message);return}
+          say('File deleted.');loadPapers();
+          if(rec.storage_path)client.storage.from('paper-files').remove([rec.storage_path]);
+        });
+      });
+      el.appendChild(h);el.appendChild(meta);el.appendChild(del);box.appendChild(el);
+    });
+  });
+}
+
+/* Formulas (existing) */
 $('#addForm').addEventListener('submit',function(e){
-  e.preventDefault();
+  e.preventDefault();if(!guard())return;
   var row={subject:$('#fSubject').value,chapter:$('#fChapter').value.trim(),title:$('#fTitle').value.trim(),
     formula:$('#fFormula').value.trim(),note:$('#fNote').value.trim(),level:$('#fLevel').value,published:$('#fPublished').checked};
   client.from('formulas').insert(row).then(function(r){
@@ -138,6 +286,7 @@ function loadList(){
       var fo=document.createElement('div');fo.className='formula';fo.textContent=rec.formula;
       var del=document.createElement('button');del.type='button';del.className='small-btn';del.textContent='Delete';
       del.addEventListener('click',function(){
+        if(!guard())return;
         client.from('formulas').delete().eq('id',rec.id).then(function(res){
           if(res.error)say('Delete failed: '+res.error.message);else{say('Deleted.');loadList()}
         });
