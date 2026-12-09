@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Aurum JEE Mains</title><link>https://aurum-jee-mains.vercel.app/</link><description>Chapter-wise JEE Main and JEE Advanced formulas for Physics, Chemistry and Maths.</description><language>en</language>
-<item><title>Physics formulas</title><link>https://aurum-jee-mains.vercel.app/physics</link><guid>https://aurum-jee-mains.vercel.app/physics</guid><description>Chapter-wise Physics formula sheet for JEE Main and Advanced.</description></item>
-<item><title>Chemistry formulas</title><link>https://aurum-jee-mains.vercel.app/chemistry</link><guid>https://aurum-jee-mains.vercel.app/chemistry</guid><description>Chapter-wise Chemistry formula sheet for JEE Main and Advanced.</description></item>
-<item><title>Maths formulas</title><link>https://aurum-jee-mains.vercel.app/maths</link><guid>https://aurum-jee-mains.vercel.app/maths</guid><description>Chapter-wise Maths formula sheet for JEE Main and Advanced.</description></item>
-<item><title>About Aurum JEE Mains</title><link>https://aurum-jee-mains.vercel.app/about</link><guid>https://aurum-jee-mains.vercel.app/about</guid><description>About this independent JEE formula library.</description></item>
+<title>Aurum JEE Mains</title><link>https://aurum-jee-main.vercel.app/</link><description>Chapter-wise JEE Main and JEE Advanced formulas for Physics, Chemistry and Maths.</description><language>en</language>
+<item><title>Physics formulas</title><link>https://aurum-jee-main.vercel.app/physics</link><guid>https://aurum-jee-main.vercel.app/physics</guid><description>Chapter-wise Physics formula sheet for JEE Main and Advanced.</description></item>
+<item><title>Chemistry formulas</title><link>https://aurum-jee-main.vercel.app/chemistry</link><guid>https://aurum-jee-main.vercel.app/chemistry</guid><description>Chapter-wise Chemistry formula sheet for JEE Main and Advanced.</description></item>
+<item><title>Maths formulas</title><link>https://aurum-jee-main.vercel.app/maths</link><guid>https://aurum-jee-main.vercel.app/maths</guid><description>Chapter-wise Maths formula sheet for JEE Main and Advanced.</description></item>
+<item><title>About Aurum JEE Mains</title><link>https://aurum-jee-main.vercel.app/about</link><guid>https://aurum-jee-main.vercel.app/about</guid><description>About this independent JEE formula library.</description></item>
 </channel></rss>

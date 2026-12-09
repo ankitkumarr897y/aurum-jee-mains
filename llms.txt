@@ -3,14 +3,14 @@
 > Free chapter-wise formula library for JEE Main and JEE Advanced: 330 Physics, Chemistry and Maths formulas with search, bookmarks and print-ready revision sheets. Independent educational resource, not affiliated with NTA or any IIT.
 
 ## Main pages
-- [Home](https://aurum-jee-mains.vercel.app/): All JEE formulas with search and filters
-- [Physics formulas](https://aurum-jee-mains.vercel.app/physics): 140 chapter-wise Physics formulas
-- [Chemistry formulas](https://aurum-jee-mains.vercel.app/chemistry): 97 chapter-wise Chemistry formulas and key reactions
-- [Maths formulas](https://aurum-jee-mains.vercel.app/maths): 93 chapter-wise Maths formulas
+- [Home](https://aurum-jee-main.vercel.app/): All JEE formulas with search and filters
+- [Physics formulas](https://aurum-jee-main.vercel.app/physics): 140 chapter-wise Physics formulas
+- [Chemistry formulas](https://aurum-jee-main.vercel.app/chemistry): 97 chapter-wise Chemistry formulas and key reactions
+- [Maths formulas](https://aurum-jee-main.vercel.app/maths): 93 chapter-wise Maths formulas
 
 ## About
-- [About](https://aurum-jee-mains.vercel.app/about)
-- [Disclaimer](https://aurum-jee-mains.vercel.app/disclaimer)
-- [Privacy policy](https://aurum-jee-mains.vercel.app/privacy-policy)
-- [Terms](https://aurum-jee-mains.vercel.app/terms)
-- [Contact](https://aurum-jee-mains.vercel.app/contact)
+- [About](https://aurum-jee-main.vercel.app/about)
+- [Disclaimer](https://aurum-jee-main.vercel.app/disclaimer)
+- [Privacy policy](https://aurum-jee-main.vercel.app/privacy-policy)
+- [Terms](https://aurum-jee-main.vercel.app/terms)
+- [Contact](https://aurum-jee-main.vercel.app/contact)
