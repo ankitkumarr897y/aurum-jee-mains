@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://aurum-jee-mains.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/physics</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/chemistry</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/maths</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/about</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/contact</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/privacy-policy</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/terms</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://aurum-jee-mains.vercel.app/disclaimer</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
+</urlset>
