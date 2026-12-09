@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://aurum-jee-mains.vercel.app/sitemap.xml
